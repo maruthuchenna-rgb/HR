@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 – Page Not Found · StacklyHR</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy-dark: #08112a;
+    --navy-mid: #152347;
+    --blue: #1a3a7c;
+    --accent: #2b7fff;
+    --accent-light: #5ba3ff;
+    --gold: #c9a84c;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--navy-dark);
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+
+  /* ─── BACKGROUND SVG ─── */
+  .bg-svg {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px; height: 80px;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 26px; font-weight: 700;
+    color: #fff; text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent-light); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.8px;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  /* ─── MAIN CONTENT ─── */
+  .content {
+    position: relative; z-index: 10;
+    text-align: center;
+    padding: 40px 24px;
+    max-width: 700px;
+    width: 100%;
+  }
+
+  /* Big 404 */
+  .error-number {
+    font-family: var(--font-serif);
+    font-size: clamp(120px, 20vw, 220px);
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(91, 163, 255, 0.25);
+    line-height: 1;
+    letter-spacing: -8px;
+    position: relative;
+    user-select: none;
+  }
+  .error-number::after {
+    content: '404';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 60%, #a5c8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.15;
+  }
+
+  .error-eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent-light);
+    margin-bottom: 20px; margin-top: -10px;
+  }
+  .error-eyebrow::before, .error-eyebrow::after {
+    content: ''; display: block;
+    width: 28px; height: 1.5px; background: var(--accent-light); opacity: 0.6;
+  }
+
+  .error-title {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700; color: #fff;
+    line-height: 1.15; margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .error-title em { color: var(--accent-light); font-style: normal; }
+
+  .error-desc {
+    font-size: 16px; line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px; margin: 0 auto 44px;
+  }
+
+  /* Buttons */
+  .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #fff;
+    padding: 15px 34px; border-radius: 3px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1.5px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85);
+    padding: 15px 34px; border-radius: 3px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.07); }
+
+  /* Quick links */
+  .quick-links {
+    margin-top: 56px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 40px;
+    display: flex; align-items: flex-start; justify-content: center;
+    gap: 60px; flex-wrap: wrap;
+  }
+  .quick-links-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.3);
+    margin-bottom: 16px;
+  }
+  .quick-link-col { text-align: center; }
+  .quick-link-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .quick-link-col ul li a {
+    font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none;
+    transition: color 0.2s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .quick-link-col ul li a:hover { color: var(--accent-light); }
+  .quick-link-col ul li a::before { content: '→'; font-size: 12px; }
+
+  /* Floating particles animation */
+  .particle {
+    position: fixed; border-radius: 50%;
+    background: rgba(91,163,255,0.12);
+    animation: floatUp linear infinite;
+    pointer-events: none; z-index: 1;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Footer note */
+  .footer-note {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    font-size: 12px; color: rgba(255,255,255,0.25); white-space: nowrap; z-index: 10;
+  }
+  .footer-note a { color: rgba(255,255,255,0.35); text-decoration: none; }
+  .footer-note a:hover { color: var(--accent-light); }
+</style>
+</head>
+<body>
+
+<!-- Background SVG -->
+<svg class="bg-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="rg1" cx="75%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#1a3a7c" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#08112a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rg2" cx="25%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="#2b7fff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#08112a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rg3" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#152347" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#08112a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="900" fill="#08112a"/>
+  <rect width="1440" height="900" fill="url(#rg1)"/>
+  <rect width="1440" height="900" fill="url(#rg2)"/>
+  <rect width="1440" height="900" fill="url(#rg3)"/>
+
+  <!-- Swirl fluid shapes -->
+  <ellipse cx="1100" cy="180" rx="520" ry="320" fill="#152347" opacity="0.35" transform="rotate(-18 1100 180)"/>
+  <ellipse cx="200" cy="720" rx="400" ry="260" fill="#1a3a7c" opacity="0.2" transform="rotate(12 200 720)"/>
+  <path d="M800 -50 Q1300 100 1400 400 Q1440 650 1100 850 Q800 1000 500 800 Q100 600 300 350 Q500 100 800 -50Z" fill="#152347" opacity="0.25"/>
+
+  <!-- Concentric rings – centre focus -->
+  <circle cx="720" cy="450" r="180" fill="none" stroke="rgba(91,163,255,0.06)" stroke-width="1"/>
+  <circle cx="720" cy="450" r="280" fill="none" stroke="rgba(91,163,255,0.05)" stroke-width="1"/>
+  <circle cx="720" cy="450" r="380" fill="none" stroke="rgba(91,163,255,0.04)" stroke-width="1"/>
+  <circle cx="720" cy="450" r="500" fill="none" stroke="rgba(91,163,255,0.03)" stroke-width="1"/>
+
+  <!-- Diagonal grid lines -->
+  <line x1="0" y1="300" x2="1440" y2="300" stroke="rgba(255,255,255,0.025)" stroke-width="0.5"/>
+  <line x1="0" y1="600" x2="1440" y2="600" stroke="rgba(255,255,255,0.025)" stroke-width="0.5"/>
+  <line x1="300" y1="0" x2="300" y2="900" stroke="rgba(255,255,255,0.02)" stroke-width="0.5"/>
+  <line x1="1140" y1="0" x2="1140" y2="900" stroke="rgba(255,255,255,0.02)" stroke-width="0.5"/>
+
+  <!-- Abstract broken path / glitch lines to represent error -->
+  <path d="M600 400 L660 380 L620 420 L680 400 L640 440" stroke="rgba(43,127,255,0.2)" stroke-width="1.5" fill="none"/>
+  <path d="M760 380 L820 360 L780 400 L840 380" stroke="rgba(43,127,255,0.15)" stroke-width="1" fill="none"/>
+
+  <!-- Bottom accent shape (like Swirl coverage image) -->
+  <path d="M0 780 Q200 720 400 780 Q600 840 800 780 Q1000 720 1200 780 Q1360 820 1440 800 L1440 900 L0 900Z" fill="#152347" opacity="0.3"/>
+</svg>
+
+<!-- Floating particles (JS-generated) -->
+<div id="particles"></div>
+
+
+
+<!-- MAIN CONTENT -->
+<main class="content">
+  <!-- Ghost 404 number -->
+  <div class="error-number">404</div>
+
+  <!-- Eyebrow -->
+  <div class="error-eyebrow">Page Not Found</div>
+
+  <!-- Headline -->
+  <h1 class="error-title">
+    This Page Has<br><em>Left the Organisation</em>
+  </h1>
+
+  <!-- Description -->
+  <p class="error-desc">
+    The page you're looking for may have been moved, restructured, or simply doesn't exist. Even the best talent strategy has gaps — let's get you back on track.
+  </p>
+
+  <!-- Action buttons -->
+  <div class="btn-group">
+    <a href="index.html" class="btn-primary">← Back to Home</a>
+    <a href="login.html" class="btn-outline">Client Portal Login</a>
+  </div>
+
+ 
+
+<!-- Footer note -->
+<p class="footer-note">
+  © 2026 StacklyHR Consulting &nbsp;·&nbsp;
+  <a href="index.html">stacklyhr.com</a>
+</p>
+
+<script>
+  /* Floating particles */
+  const wrap = document.getElementById('particles');
+  const count = 14;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 60 + 20;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      animation-duration:${Math.random() * 18 + 12}s;
+      animation-delay:${Math.random() * 12}s;
+      opacity:${Math.random() * 0.4 + 0.05};
+    `;
+    wrap.appendChild(p);
+  }
+
+  /* Subtle parallax on mouse move */
+  document.addEventListener('mousemove', e => {
+    const xPct = (e.clientX / window.innerWidth - 0.5) * 2;
+    const yPct = (e.clientY / window.innerHeight - 0.5) * 2;
+    document.querySelector('.error-number').style.transform =
+      `translate(${xPct * 8}px, ${yPct * 4}px)`;
+  });
+</script>
+</body>
+</html>
